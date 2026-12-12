@@ -1,0 +1,12 @@
+{
+  // Cấu hình cho editor, ESLint và test: thêm test/ và file cấu hình, có kiểu Node + DOM.
+  "extends": "./tsconfig.build.json",
+  "compilerOptions": {
+    "lib": ["es2022", "dom"],
+    "types": ["node"],
+    "rootDir": ".",
+    "noEmit": true,
+    "skipLibCheck": true
+  },
+  "include": ["src", "test", "*.config.ts"]
+}

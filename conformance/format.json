@@ -1,0 +1,87 @@
+{
+  "description": "Định dạng tiếng Việt. Khoảng cách: < 1000 m làm tròn tới 10 m ('850 m'); < 10 km một chữ số thập phân với dấu phẩy ('1,2 km', bỏ ',0'); còn lại làm tròn km ('15 km'). Thời gian: < 60 s 'dưới 1 phút'; < 1 giờ làm tròn phút ('2 phút'); còn lại 'X giờ Y phút' (bỏ phần phút nếu 0). Làm tròn trước rồi mới chọn đơn vị: 995 m → '1 km', 3570 s → '1 giờ'",
+  "distance": [
+    {
+      "m": 0,
+      "text": "0 m"
+    },
+    {
+      "m": 4,
+      "text": "0 m"
+    },
+    {
+      "m": 5,
+      "text": "10 m"
+    },
+    {
+      "m": 853,
+      "text": "850 m"
+    },
+    {
+      "m": 995,
+      "text": "1 km"
+    },
+    {
+      "m": 1000,
+      "text": "1 km"
+    },
+    {
+      "m": 1234,
+      "text": "1,2 km"
+    },
+    {
+      "m": 9960,
+      "text": "10 km"
+    },
+    {
+      "m": 15400,
+      "text": "15 km"
+    },
+    {
+      "m": 1234567,
+      "text": "1235 km"
+    }
+  ],
+  "duration": [
+    {
+      "s": 0,
+      "text": "dưới 1 phút"
+    },
+    {
+      "s": 59,
+      "text": "dưới 1 phút"
+    },
+    {
+      "s": 60,
+      "text": "1 phút"
+    },
+    {
+      "s": 89,
+      "text": "1 phút"
+    },
+    {
+      "s": 90,
+      "text": "2 phút"
+    },
+    {
+      "s": 3569,
+      "text": "59 phút"
+    },
+    {
+      "s": 3570,
+      "text": "1 giờ"
+    },
+    {
+      "s": 3720,
+      "text": "1 giờ 2 phút"
+    },
+    {
+      "s": 7200,
+      "text": "2 giờ"
+    },
+    {
+      "s": 90061,
+      "text": "25 giờ 1 phút"
+    }
+  ]
+}

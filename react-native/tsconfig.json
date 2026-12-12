@@ -1,0 +1,15 @@
+{
+  // Cấu hình cho typecheck, ESLint, test: thêm test/, example/ và file cấu hình.
+  // `@ezcon/geo-core` trỏ thẳng vào mã nguồn để không cần build geo-core trước.
+  "extends": "./tsconfig.build.json",
+  "compilerOptions": {
+    "rootDir": "..",
+    "noEmit": true,
+    "types": ["node"],
+    "paths": {
+      "@ezcon/geo-core": ["../js/geo-core/src/index.ts"],
+      "@ezcon/geo-react-native": ["./src/index.ts"]
+    }
+  },
+  "include": ["src", "test", "example", "*.config.ts"]
+}

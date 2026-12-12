@@ -1,0 +1,209 @@
+{
+  "description": "Ánh xạ response lỗi sang lỗi SDK. retryable: SDK được thử lại (chỉ với GET). key_rejected: gọi onKeyRejected. rate_limited chỉ thử lại khi có Retry-After ≤ 10 s. Response lỗi không có body JSON (vd từ proxy): 401 → invalid_key, 403 → key_restricted, 429 → rate_limited, 502/503/504 → unavailable, 5xx khác → internal",
+  "cases": [
+    {
+      "status": 400,
+      "body": {
+        "error": {
+          "code": "invalid_argument",
+          "message": "x",
+          "request_id": "req_1"
+        }
+      },
+      "headers": {},
+      "expect": {
+        "code": "invalid_argument",
+        "retryable": false,
+        "key_rejected": false
+      }
+    },
+    {
+      "status": 401,
+      "body": {
+        "error": {
+          "code": "missing_key",
+          "message": "x",
+          "request_id": "req_1"
+        }
+      },
+      "headers": {},
+      "expect": {
+        "code": "missing_key",
+        "retryable": false,
+        "key_rejected": false
+      }
+    },
+    {
+      "status": 401,
+      "body": {
+        "error": {
+          "code": "invalid_key",
+          "message": "x",
+          "request_id": "req_1"
+        }
+      },
+      "headers": {},
+      "expect": {
+        "code": "invalid_key",
+        "retryable": false,
+        "key_rejected": true
+      }
+    },
+    {
+      "status": 403,
+      "body": {
+        "error": {
+          "code": "key_inactive",
+          "message": "x",
+          "request_id": "req_1"
+        }
+      },
+      "headers": {},
+      "expect": {
+        "code": "key_inactive",
+        "retryable": false,
+        "key_rejected": true
+      }
+    },
+    {
+      "status": 403,
+      "body": {
+        "error": {
+          "code": "scope_denied",
+          "message": "x",
+          "request_id": "req_1"
+        }
+      },
+      "headers": {},
+      "expect": {
+        "code": "scope_denied",
+        "retryable": false,
+        "key_rejected": false
+      }
+    },
+    {
+      "status": 403,
+      "body": {
+        "error": {
+          "code": "key_restricted",
+          "message": "x",
+          "request_id": "req_1"
+        }
+      },
+      "headers": {},
+      "expect": {
+        "code": "key_restricted",
+        "retryable": false,
+        "key_rejected": false
+      }
+    },
+    {
+      "status": 404,
+      "body": {
+        "error": {
+          "code": "not_found",
+          "message": "x",
+          "request_id": "req_1"
+        }
+      },
+      "headers": {},
+      "expect": {
+        "code": "not_found",
+        "retryable": false,
+        "key_rejected": false
+      }
+    },
+    {
+      "status": 422,
+      "body": {
+        "error": {
+          "code": "route_unsnappable_point",
+          "message": "x",
+          "request_id": "req_1"
+        }
+      },
+      "headers": {},
+      "expect": {
+        "code": "route_unsnappable_point",
+        "retryable": false,
+        "key_rejected": false
+      }
+    },
+    {
+      "status": 429,
+      "body": {
+        "error": {
+          "code": "rate_limited",
+          "message": "x",
+          "request_id": "req_1"
+        }
+      },
+      "headers": {
+        "retry-after": "2"
+      },
+      "expect": {
+        "code": "rate_limited",
+        "retryable": true,
+        "retry_after_s": 2,
+        "key_rejected": false
+      }
+    },
+    {
+      "status": 429,
+      "body": {
+        "error": {
+          "code": "quota_exceeded",
+          "message": "x",
+          "request_id": "req_1"
+        }
+      },
+      "headers": {},
+      "expect": {
+        "code": "quota_exceeded",
+        "retryable": false,
+        "key_rejected": false
+      }
+    },
+    {
+      "status": 503,
+      "body": {
+        "error": {
+          "code": "unavailable",
+          "message": "x",
+          "request_id": "req_1"
+        }
+      },
+      "headers": {
+        "retry-after": "1"
+      },
+      "expect": {
+        "code": "unavailable",
+        "retryable": true,
+        "retry_after_s": 1,
+        "key_rejected": false
+      }
+    },
+    {
+      "status": 502,
+      "body": "<html>Bad gateway</html>",
+      "headers": {},
+      "expect": {
+        "code": "unavailable",
+        "retryable": true,
+        "key_rejected": false
+      }
+    },
+    {
+      "status": 500,
+      "body": {
+        "unexpected": true
+      },
+      "headers": {},
+      "expect": {
+        "code": "internal",
+        "retryable": false,
+        "key_rejected": false
+      }
+    }
+  ]
+}

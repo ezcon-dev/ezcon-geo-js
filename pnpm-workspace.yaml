@@ -1,0 +1,13 @@
+# Workspace pnpm cho các gói SDK JavaScript (geo-core, geo-react-native).
+# SDK Flutter (sdk/flutter) không thuộc workspace này.
+packages:
+  - js/*
+  - react-native
+
+# `@ezcon/geo-react-native` khai báo "@ezcon/geo-core": "^1.0.0" như khi phát hành;
+# trong workspace, pnpm nối thẳng tới gói cục bộ thay vì tải từ registry.
+linkWorkspacePackages: true
+
+# Chỉ cho chạy script cài đặt của các gói công cụ cần thiết.
+allowBuilds:
+  esbuild: true

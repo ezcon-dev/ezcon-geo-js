@@ -1,0 +1,351 @@
+{
+  "description": "Yêu cầu SDK phải gửi. base_url và api_key lấy từ config; query so theo tập (không theo thứ tự); số in ở dạng ngắn nhất (10.5 chứ không 10.50). Ca không có `session` trong args thì so query bỏ qua tham số `session` (SDK tự quản phiên được thêm vào)",
+  "config": {
+    "base_url": "https://api.example.test/v1",
+    "api_key": "KEY"
+  },
+  "required_headers": {
+    "authorization": "Bearer KEY",
+    "accept": "application/json"
+  },
+  "cases": [
+    {
+      "call": "autocomplete",
+      "args": {
+        "text": "chợ sa đéc",
+        "focus": {
+          "lat": 10.2918,
+          "lng": 105.759
+        },
+        "limit": 5,
+        "session": "s1"
+      },
+      "method": "GET",
+      "path": "/autocomplete",
+      "query": {
+        "text": "chợ sa đéc",
+        "focus": "10.2918,105.759",
+        "limit": "5",
+        "session": "s1"
+      }
+    },
+    {
+      "call": "autocomplete",
+      "args": {
+        "text": "cafe"
+      },
+      "method": "GET",
+      "path": "/autocomplete",
+      "query": {
+        "text": "cafe"
+      }
+    },
+    {
+      "call": "place",
+      "args": {
+        "place_id": "osm:n:123",
+        "session": "s1"
+      },
+      "method": "GET",
+      "path": "/places/osm%3An%3A123",
+      "query": {
+        "session": "s1"
+      }
+    },
+    {
+      "call": "reverse",
+      "args": {
+        "lat": 10.2918,
+        "lng": 105.759,
+        "limit": 3
+      },
+      "method": "GET",
+      "path": "/reverse",
+      "query": {
+        "lat": "10.2918",
+        "lng": "105.759",
+        "limit": "3"
+      }
+    },
+    {
+      "call": "route",
+      "args": {
+        "points": [
+          {
+            "lat": 10.29,
+            "lng": 105.75
+          },
+          {
+            "lat": 10.3,
+            "lng": 105.76
+          }
+        ],
+        "mode": "motorcycle"
+      },
+      "method": "POST",
+      "path": "/route",
+      "query": {},
+      "body": {
+        "points": [
+          {
+            "lat": 10.29,
+            "lng": 105.75
+          },
+          {
+            "lat": 10.3,
+            "lng": 105.76
+          }
+        ],
+        "mode": "motorcycle",
+        "steps": true
+      }
+    },
+    {
+      "call": "matrix",
+      "args": {
+        "sources": [
+          {
+            "lat": 10.29,
+            "lng": 105.75
+          }
+        ],
+        "destinations": [
+          {
+            "lat": 10.3,
+            "lng": 105.76
+          }
+        ],
+        "mode": "car"
+      },
+      "method": "POST",
+      "path": "/matrix",
+      "query": {},
+      "body": {
+        "sources": [
+          {
+            "lat": 10.29,
+            "lng": 105.75
+          }
+        ],
+        "destinations": [
+          {
+            "lat": 10.3,
+            "lng": 105.76
+          }
+        ],
+        "mode": "car"
+      }
+    },
+    {
+      "call": "styleUrl",
+      "args": {
+        "style": "streets",
+        "app": "android:vn.x.driver"
+      },
+      "url": "https://api.example.test/v1/styles/streets.json?key=KEY&app=android%3Avn.x.driver"
+    }
+  ],
+  "client_side_validation": [
+    {
+      "call": "autocomplete",
+      "args": {
+        "text": "a"
+      },
+      "expect_code": "invalid_argument"
+    },
+    {
+      "call": "autocomplete",
+      "args": {
+        "text": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+      },
+      "expect_code": "invalid_argument"
+    },
+    {
+      "call": "autocomplete",
+      "args": {
+        "text": "cafe",
+        "limit": 11
+      },
+      "expect_code": "invalid_argument"
+    },
+    {
+      "call": "route",
+      "args": {
+        "points": [
+          {
+            "lat": 10.29,
+            "lng": 105.75
+          }
+        ]
+      },
+      "expect_code": "invalid_argument"
+    },
+    {
+      "call": "route",
+      "args": {
+        "points": [
+          {
+            "lat": 10.29,
+            "lng": 105.75
+          },
+          {
+            "lat": 10.29,
+            "lng": 105.75
+          },
+          {
+            "lat": 10.29,
+            "lng": 105.75
+          },
+          {
+            "lat": 10.29,
+            "lng": 105.75
+          },
+          {
+            "lat": 10.29,
+            "lng": 105.75
+          },
+          {
+            "lat": 10.29,
+            "lng": 105.75
+          },
+          {
+            "lat": 10.29,
+            "lng": 105.75
+          },
+          {
+            "lat": 10.29,
+            "lng": 105.75
+          },
+          {
+            "lat": 10.29,
+            "lng": 105.75
+          }
+        ]
+      },
+      "expect_code": "invalid_argument"
+    },
+    {
+      "call": "matrix",
+      "args": {
+        "sources": [
+          {
+            "lat": 10.29,
+            "lng": 105.75
+          },
+          {
+            "lat": 10.29,
+            "lng": 105.75
+          },
+          {
+            "lat": 10.29,
+            "lng": 105.75
+          },
+          {
+            "lat": 10.29,
+            "lng": 105.75
+          },
+          {
+            "lat": 10.29,
+            "lng": 105.75
+          },
+          {
+            "lat": 10.29,
+            "lng": 105.75
+          },
+          {
+            "lat": 10.29,
+            "lng": 105.75
+          },
+          {
+            "lat": 10.29,
+            "lng": 105.75
+          },
+          {
+            "lat": 10.29,
+            "lng": 105.75
+          },
+          {
+            "lat": 10.29,
+            "lng": 105.75
+          },
+          {
+            "lat": 10.29,
+            "lng": 105.75
+          },
+          {
+            "lat": 10.29,
+            "lng": 105.75
+          },
+          {
+            "lat": 10.29,
+            "lng": 105.75
+          },
+          {
+            "lat": 10.29,
+            "lng": 105.75
+          },
+          {
+            "lat": 10.29,
+            "lng": 105.75
+          },
+          {
+            "lat": 10.29,
+            "lng": 105.75
+          },
+          {
+            "lat": 10.29,
+            "lng": 105.75
+          },
+          {
+            "lat": 10.29,
+            "lng": 105.75
+          },
+          {
+            "lat": 10.29,
+            "lng": 105.75
+          },
+          {
+            "lat": 10.29,
+            "lng": 105.75
+          },
+          {
+            "lat": 10.29,
+            "lng": 105.75
+          },
+          {
+            "lat": 10.29,
+            "lng": 105.75
+          },
+          {
+            "lat": 10.29,
+            "lng": 105.75
+          },
+          {
+            "lat": 10.29,
+            "lng": 105.75
+          },
+          {
+            "lat": 10.29,
+            "lng": 105.75
+          },
+          {
+            "lat": 10.29,
+            "lng": 105.75
+          }
+        ],
+        "destinations": [
+          {
+            "lat": 10.3,
+            "lng": 105.76
+          }
+        ]
+      },
+      "expect_code": "invalid_argument"
+    }
+  ],
+  "mobile_rejects_secret_key": {
+    "api_key": "ezg_sk_test_0000000000000000000000000000",
+    "expect_code": "invalid_key",
+    "note": "SDK di động và trình duyệt từ chối khoá ezg_sk_ ngay khi khởi tạo, không gửi đi"
+  }
+}

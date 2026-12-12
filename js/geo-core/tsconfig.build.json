@@ -1,0 +1,21 @@
+{
+  // Cấu hình cho mã nguồn phát hành: không lib DOM, không kiểu Node, để gói chạy
+  // được ở mọi nơi (Node, trình duyệt, React Native) và .d.ts không kéo theo kiểu ngoài.
+  "compilerOptions": {
+    "target": "es2020",
+    "lib": ["es2020"],
+    "types": [],
+    "module": "esnext",
+    "moduleResolution": "bundler",
+    "strict": true,
+    "noUncheckedIndexedAccess": true,
+    "noImplicitOverride": true,
+    "noFallthroughCasesInSwitch": true,
+    "verbatimModuleSyntax": true,
+    "isolatedModules": true,
+    "declaration": true,
+    "rootDir": "src",
+    "outDir": "dist"
+  },
+  "include": ["src"]
+}

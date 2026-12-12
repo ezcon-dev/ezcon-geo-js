@@ -1,0 +1,73 @@
+{
+  "description": "Định dạng khoá: ezg_<pk|sk>_<test|live>_<22 base62><6 base62 CRC-32>. Xem docs/PLATFORM-API.md mục 3",
+  "alphabet": "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz",
+  "pepper": "conformance-pepper-0123456789abcdef",
+  "generated": [
+    {
+      "random_hex": "000102030405060708090a0b0c0d0e0f",
+      "prefix": "ezg_pk_test_",
+      "key": "ezg_pk_test_000SYW7RiJxkEgOGusQGwp49gwe7",
+      "kind": "publishable",
+      "env": "test",
+      "last4": "gwe7",
+      "hmac_hex": "c13f96b1a266a1a59c418a2fa9f15045eec686036af1fbeecdf4a8b0c6eb0ffc"
+    },
+    {
+      "random_hex": "ffffffffffffffffffffffffffffffff",
+      "prefix": "ezg_pk_live_",
+      "key": "ezg_pk_live_7n42DGM5Tflk9n8mt7Fhc72YMp9m",
+      "kind": "publishable",
+      "env": "live",
+      "last4": "Mp9m",
+      "hmac_hex": "fb9332c461968f336fd285e661eae1292bd5ccf18f9ba45b7f7aa2541031871e"
+    },
+    {
+      "random_hex": "00000000000000000000000000000000",
+      "prefix": "ezg_sk_test_",
+      "key": "ezg_sk_test_00000000000000000000001TWYD3",
+      "kind": "secret",
+      "env": "test",
+      "last4": "WYD3",
+      "hmac_hex": "5ab47670e64d503bb2cca28a1aed68996fbddee620fff78e53e9b9b709a478dc"
+    },
+    {
+      "random_hex": "e4ce615f9006d85a530395c8b3495ad4",
+      "prefix": "ezg_sk_live_",
+      "key": "ezg_sk_live_6xkZ8AuxjkSgq94oP7Ra5M1v9sxi",
+      "kind": "secret",
+      "env": "live",
+      "last4": "9sxi",
+      "hmac_hex": "72bfff05ca5df1a9feaa4d71d0c308975a39e1a474571598d5a1a686ae310eb4"
+    }
+  ],
+  "invalid": [
+    {
+      "key": "",
+      "why": "rỗng"
+    },
+    {
+      "key": "ezg_pk_test_abc",
+      "why": "quá ngắn"
+    },
+    {
+      "key": "ezg_pk_test_000SYW7RiJxkEgOGusQGwp49gweA",
+      "why": "sai checksum"
+    },
+    {
+      "key": "ezg_xx_test_000SYW7RiJxkEgOGusQGwp49gwe7",
+      "why": "sai loại"
+    },
+    {
+      "key": "ezg_pk_prod_000SYW7RiJxkEgOGusQGwp49gwe7",
+      "why": "sai môi trường"
+    },
+    {
+      "key": "ezg_pk_test_000SYW7R!JxkEgOGusQGwp49gwe7",
+      "why": "ký tự ngoài base62"
+    },
+    {
+      "key": "ezg_pk_test_000SYW7RiJxkEgOGusQGwp49gwe70",
+      "why": "quá dài"
+    }
+  ]
+}

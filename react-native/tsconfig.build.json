@@ -1,0 +1,22 @@
+{
+  // Cấu hình build: src/ → lib/ (ESM + .d.ts). `@ezcon/geo-core` lấy từ gói đã build (dist).
+  "compilerOptions": {
+    "target": "es2020",
+    "lib": ["es2022"],
+    "types": [],
+    "module": "esnext",
+    "moduleResolution": "bundler",
+    "jsx": "react-jsx",
+    "strict": true,
+    "noUncheckedIndexedAccess": true,
+    "noImplicitOverride": true,
+    "noFallthroughCasesInSwitch": true,
+    "verbatimModuleSyntax": true,
+    "isolatedModules": true,
+    "declaration": true,
+    "skipLibCheck": true,
+    "rootDir": "src",
+    "outDir": "lib"
+  },
+  "include": ["src"]
+}

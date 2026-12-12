@@ -1,0 +1,88 @@
+{
+  "description": "Giải mã polyline theo polyline_precision; so toạ độ với sai số 1e-9",
+  "cases": [
+    {
+      "precision": 6,
+      "encoded": "",
+      "points": []
+    },
+    {
+      "precision": 6,
+      "encoded": "oddsRop_vhE",
+      "points": [
+        {
+          "lat": 10.2918,
+          "lng": 105.759
+        }
+      ]
+    },
+    {
+      "precision": 6,
+      "encoded": "oddsRop_vhEwQcmAfbC{m@",
+      "points": [
+        {
+          "lat": 10.2918,
+          "lng": 105.759
+        },
+        {
+          "lat": 10.2921,
+          "lng": 105.76025
+        },
+        {
+          "lat": 10.29,
+          "lng": 105.761
+        }
+      ]
+    },
+    {
+      "precision": 6,
+      "encoded": "}hnbg@a`yxhEnj`oHigqqCzit`I~g{zA",
+      "points": [
+        {
+          "lat": 21.028511,
+          "lng": 105.804817
+        },
+        {
+          "lat": 16.047079,
+          "lng": 108.20623
+        },
+        {
+          "lat": 10.776889,
+          "lng": 106.700806
+        }
+      ]
+    },
+    {
+      "precision": 6,
+      "encoded": "@AA@",
+      "points": [
+        {
+          "lat": -1e-06,
+          "lng": 1e-06
+        },
+        {
+          "lat": 0.0,
+          "lng": 0.0
+        }
+      ]
+    },
+    {
+      "precision": 5,
+      "encoded": "_p~iF~ps|U_ulLnnqC_mqNvxq`@",
+      "points": [
+        {
+          "lat": 38.5,
+          "lng": -120.2
+        },
+        {
+          "lat": 40.7,
+          "lng": -120.95
+        },
+        {
+          "lat": 43.252,
+          "lng": -126.453
+        }
+      ]
+    }
+  ]
+}
