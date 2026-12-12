@@ -19,11 +19,3 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
-
---------------------------------------------------------------------------------
-This licence covers the SDK source code only. Map data and the EZCON Geo API
-are not part of the Software: using them requires an EZCON Geo API key and is
-governed by the EZCON Geo Terms of Service (https://console-geo.ezcon.vn/terms).
-Building footprints served through the API are © Microsoft, Google, Overture
-Maps Foundation (ODbL 1.0); places are © Overture Maps Foundation
-(CDLA-Permissive-2.0, part Apache-2.0). Every map must show the attribution.
