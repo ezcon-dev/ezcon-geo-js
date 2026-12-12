@@ -1,5 +1,5 @@
 /**
- * Ca kiểm thử chung `sdk/conformance/*.json`, chạy qua đường dùng của app React Native
+ * Ca kiểm thử chung `conformance/*.json`, chạy qua đường dùng của app React Native
  * (`createEzconGeoForApp` + các tiện ích xuất lại). File được đọc lúc chạy test.
  */
 import { readFileSync } from 'node:fs';

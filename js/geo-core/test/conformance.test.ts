@@ -1,5 +1,5 @@
 /**
- * Ca kiểm thử chung `sdk/conformance/*.json` (chạy trên mọi SDK). File được đọc lúc chạy test.
+ * Ca kiểm thử chung `conformance/*.json` (chạy trên mọi SDK). File được đọc lúc chạy test.
  */
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import {

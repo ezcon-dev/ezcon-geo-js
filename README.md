@@ -21,9 +21,9 @@ pnpm -r test
 pnpm -r build
 ```
 
-`conformance/` chứa ca kiểm thử dùng chung cho mọi SDK của EZCON Geo (định dạng khoá, request, lỗi, polyline).
+`conformance/` chứa ca kiểm thử dùng chung cho mọi SDK của EZCON Geo (định dạng khoá, request, lỗi, polyline). Sinh lại bằng `python3 -I scripts/gen-conformance.py` (kết quả phải không đổi). SDK Flutter ([ezcon-geo-flutter](https://github.com/ezcon-dev/ezcon-geo-flutter)) giữ một bản sao trong `test/conformance/`: sửa ở đây thì chép sang đó.
 
-Repo này được đồng bộ tự động từ repo nội bộ của EZCON. Báo lỗi hoặc góp ý qua [Issues](https://github.com/ezcon-dev/ezcon-geo-js/issues).
+Đây là mã nguồn gốc của SDK JavaScript và React Native. Báo lỗi hoặc góp ý qua [Issues](https://github.com/ezcon-dev/ezcon-geo-js/issues).
 
 ## Giấy phép
 

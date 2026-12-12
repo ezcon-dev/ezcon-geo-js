@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import type { FetchInit, FetchLike, ResponseLike } from '../src/index.js';
 
-/** Đọc một file ca kiểm thử chung trong `sdk/conformance/` lúc chạy test. */
+/** Đọc một file ca kiểm thử chung trong `conformance/` lúc chạy test. */
 export function loadConformance<T>(name: string): T {
   const path = fileURLToPath(new URL(`../../../conformance/${name}`, import.meta.url));
   return JSON.parse(readFileSync(path, 'utf8')) as T;
